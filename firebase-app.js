@@ -1,7 +1,4 @@
-
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
   getAuth,
@@ -33,15 +30,16 @@ function message(text) {
   if ($("authMsg")) $("authMsg").textContent = text;
 }
 
-await setPersistence(auth, browserLocalPersistence);
-
 $("googleLoginBtn").onclick = async () => {
   try {
     $("googleLoginBtn").disabled = true;
     message("Google-ৰে প্ৰৱেশ কৰি থকা হৈছে...");
+
+    await setPersistence(auth, browserLocalPersistence);
     await signInWithPopup(auth, provider);
+
   } catch (error) {
-    message("প্ৰৱেশত সমস্যা: " + error.message);
+    message("প্ৰৱেশত সমস্যা: " + error.code + " — " + error.message);
     $("googleLoginBtn").disabled = false;
   }
 };
@@ -52,8 +50,7 @@ onAuthStateChanged(auth, user => {
   if (user) {
     $("loginGate").style.display = "none";
     $("appShell").style.display = "block";
-    $("signedInAs").textContent =
-      "লগইন: " + (user.email || user.displayName || "Google Account");
+    $("signedInAs").textContent = "লগইন: " + (user.email || user.displayName);
     window.gpLoadCloudRecords?.();
   } else {
     $("appShell").style.display = "none";

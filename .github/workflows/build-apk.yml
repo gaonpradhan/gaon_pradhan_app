@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,8 +27,17 @@ jobs:
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
 
+      - name: Prepare Web Assets
+        run: |
+          mkdir -p www
+          cp index.html www/
+          cp firebase-app.js www/
+          cp manifest.webmanifest www/
+          cp sw.js www/
+
       - name: Add Android
         run: npx cap add android
+
       - name: Sync Capacitor
         run: npx cap sync android
 

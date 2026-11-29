@@ -1,0 +1,8 @@
+{
+  "name": "গাঁও প্ৰধান প্ৰমাণ-পত্ৰ",
+  "short_name": "গাঁও প্ৰধান",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f1eb",
+  "theme_color": "#8b0000"
+}

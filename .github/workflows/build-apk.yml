@@ -28,6 +28,8 @@ jobs:
 
       - name: Add Android
         run: npx cap add android
+      - name: Sync Capacitor
+        run: npx cap sync android
 
       - name: Build APK
         working-directory: android

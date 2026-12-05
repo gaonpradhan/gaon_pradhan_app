@@ -1,65 +1,140 @@
-name: Build Android APK
+name: Build Gaon Pradhan APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Setup Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
 
-      - name: Install Capacitor
-        run: npm install @capacitor/core @capacitor/cli @capacitor/android
-
-      - name: Prepare Web Assets
+      - name: Find and extract Android project
+        shell: bash
         run: |
-          mkdir -p www
-          cp index.html www/
-          cp firebase-app.js www/
-          cp manifest.webmanifest www/
-          cp sw.js www/
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname 'gaon-pradhan-android-project*.zip' | head -n 1)
 
-      - name: Add Android
-        run: npx cap add android
+          if [ -z "$ZIP_FILE" ]; then
+            echo "Android project ZIP file not found."
+            exit 1
+          fi
 
-      - name: Fix Kotlin Duplicate Classes
+          mkdir -p source
+          unzip -q "$ZIP_FILE" -d source
+
+          PROJECT_DIR=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Android project settings file not found."
+            exit 1
+          fi
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Project found: $PROJECT_DIR"
+
+      - name: Fix Kotlin package name
+        shell: bash
         run: |
-          cat >> android/build.gradle <<'EOF'
-          allprojects {
-              configurations.configureEach {
-                  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
-                  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+          python3 - "$PROJECT_DIR" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          project = Path(sys.argv[1])
+          files = list(project.rglob("MainActivity.kt"))
+
+          if not files:
+              raise SystemExit("MainActivity.kt not found")
+
+          for file in files:
+              content = file.read_text(encoding="utf-8")
+
+              content, count = re.subn(
+                  r'(?m)^package\s+.*$',
+                  'package com.gaonpradhan.app',
+                  content,
+                  count=1
+              )
+
+              if count != 1:
+                  raise SystemExit("Could not fix Kotlin package")
+
+              file.write_text(content, encoding="utf-8")
+              print("Fixed:", file)
+          PY
+
+      - name: Fix Android namespace and Java target
+        shell: bash
+        run: |
+          python3 - "$PROJECT_DIR/app/build.gradle" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          gradle_file = Path(sys.argv[1])
+
+          if not gradle_file.is_file():
+              raise SystemExit("app/build.gradle not found")
+
+          content = gradle_file.read_text(encoding="utf-8")
+
+          content, count = re.subn(
+              r"(?m)^(\s*namespace\s+)[\"'][^\"']+[\"']",
+              r"\1'com.gaonpradhan.app'",
+              content,
+              count=1
+          )
+
+          if count != 1:
+              raise SystemExit("Could not update Android namespace")
+
+          if "applicationId 'in.gaonpradhan.app'" not in content:
+              raise SystemExit("Original applicationId was not found")
+
+          if "sourceCompatibility JavaVersion.VERSION_17" not in content:
+              java_settings = """
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
               }
           }
-          EOF
+          """
+              content += "\n" + java_settings
 
-      - name: Sync Capacitor
-        run: npx cap sync android
+          gradle_file.write_text(content, encoding="utf-8")
+          print("Namespace and Java settings corrected")
+          print("Application ID preserved for Firebase")
+          PY
 
-      - name: Build APK
-        working-directory: android
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        shell: bash
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          gradle --no-daemon -p "$PROJECT_DIR" clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: gaon-pradhan-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Gaon-Pradhan-APK
+          path: source/**/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

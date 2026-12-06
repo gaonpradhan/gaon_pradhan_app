@@ -1,4 +1,3 @@
-
 name: Build Gaon Pradhan APK
 
 on:
@@ -29,6 +28,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Restore Debug Keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: gaon-pradhan-debug-keystore-v1
+
       - name: Find and extract Android project
         shell: bash
         run: |
@@ -58,18 +63,21 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           echo "Android project found: $PROJECT_DIR"
 
+      - name: Create Android debug directory
+        run: mkdir -p "$HOME/.android"
+
+      - name: Build Debug APK first
+        shell: bash
+        run: |
+          set -e
+          gradle --no-daemon -p "$PROJECT_DIR" clean assembleDebug
+
       - name: Generate SHA-1 and SHA-256
         shell: bash
         run: |
           set -o pipefail
           gradle --no-daemon -p "$PROJECT_DIR" signingReport \
             | tee "$GITHUB_WORKSPACE/signing-report.txt"
-
-      - name: Build Debug APK
-        shell: bash
-        run: |
-          set -e
-          gradle --no-daemon -p "$PROJECT_DIR" clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

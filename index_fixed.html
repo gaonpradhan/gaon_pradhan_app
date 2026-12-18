@@ -51,8 +51,6 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 <div class="grid2"><div><label>পুৰুষ / মহিলা</label><select id="gender"><option>পুৰুষ</option><option>মহিলা</option></select></div><div><label>পিতৃ / স্বামীৰ নাম</label><input id="father" placeholder="নাম"></div></div>
 <label>প্ৰমাণ-পত্ৰ দিয়াৰ উদ্দেশ্য</label><input id="purpose" placeholder="উদ্দেশ্য লিখা">
 <label>ফটো সংযোগ</label><input id="photoInput" type="file" accept="image/*">
-<label>স্বাক্ষৰৰ ছবি</label><input id="signatureInput" type="file" accept="image/*">
-<label>চৰকাৰী মোহৰৰ ছবি</label><input id="sealInput" type="file" accept="image/*">
 <label>প্ৰমাণ-পত্ৰৰ মূল বক্তব্য</label><textarea id="statement" placeholder="ইয়াত প্ৰয়োজনীয় বক্তব্য লিখা..."></textarea>
 <div id="specialFields"></div>
 <h2 style="margin-top:18px">গাঁও প্ৰধানৰ নিজৰ পৰিচয়</h2>
@@ -82,7 +80,7 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 <div class="serial"><span>ক্ৰমাংক / Sl. No.: <b id="pserial">1</b></span><span>তাৰিখ / Date: <b id="pdate"></b></span></div>
 <div class="photo-slot" id="photoSlot"><span id="photoPlaceholder">📷<br>পাছপোৰ্ট ফটো<br>Passport Photo<br>ইয়াত লগাওক</span><img id="photoPreview" style="display:none" alt="আবেদনকাৰীৰ ফটো"></div>
 <div id="templateBody"></div>
-<div class="signature"><img id="signatureImage" style="display:none;max-width:150px;max-height:65px;object-fit:contain" alt="স্বাক্ষৰ"><br><img id="sealImage" style="display:none;max-width:75px;max-height:75px;object-fit:contain" alt="মোহৰ"><div class="line"><b id="psign">গাঁও প্ৰধানৰ স্বাক্ষৰ আৰু মোহৰ</b><br>(Signature &amp; Seal of Gaon Pradhan)</div></div>
+<div class="signature"><div class="line"><b id="psign">গাঁও প্ৰধানৰ স্বাক্ষৰ আৰু মোহৰ</b><br>(Signature &amp; Seal of Gaon Pradhan)</div></div>
 </div></section></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -162,8 +160,8 @@ function renderTemplate(){
  $('templateBody').innerHTML=h;
 }
 function bindImageUpload(inputId,outputId,key){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{$(outputId).src=reader.result;$(outputId).style.display='block';if(outputId==='photoPreview')$('photoPlaceholder').style.display='none';try{localStorage.setItem(key,reader.result)}catch(err){alert('ছবিখন সংৰক্ষণ নহ’ল। ছবিখনৰ আকাৰ কমাই চেষ্টা কৰা।')}};reader.readAsDataURL(f)})}
-bindImageUpload('photoInput','photoPreview','gp_photo');bindImageUpload('signatureInput','signatureImage','gp_signature');bindImageUpload('sealInput','sealImage','gp_seal');
-function collectForm(){const data={};document.querySelectorAll('.panel input,.panel select,.panel textarea').forEach(el=>{if(!el.id||['photoInput','signatureInput','sealInput','recordSearch'].includes(el.id))return;data[el.id]=el.type==='checkbox'?el.checked:el.value});return data}
+bindImageUpload('photoInput','photoPreview','gp_photo');
+function collectForm(){const data={};document.querySelectorAll('.panel input,.panel select,.panel textarea').forEach(el=>{if(!el.id||['photoInput','recordSearch'].includes(el.id))return;data[el.id]=el.type==='checkbox'?el.checked:el.value});return data}
 async function saveRecord(){
  updatePreview();
  const data=collectForm();
@@ -171,7 +169,7 @@ async function saveRecord(){
  if(records.length>=100){alert('এই মোবাইলত ১০০খন প্ৰমাণ-পত্ৰ সংৰক্ষিত হৈছে। নতুনখন সংৰক্ষণ কৰাৰ আগতে পুৰণি এখন মচা বা বেকআপ লোৱা।');return;}
  const profile={};['pradhan','pradhanEn','village','part','gp','circle','mouza','po','district','pin','addressAs','addressEn','mobile'].forEach(k=>profile[k]=data[k]||'');
  localStorage.setItem('gp_profile',JSON.stringify(profile));
- const record={id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),serial:data.serial||'',name:data.name||'',type:data.type||'',date:data.date||'',savedAt:new Date().toISOString(),data,images:{photo:localStorage.getItem('gp_photo')||'',signature:localStorage.getItem('gp_signature')||'',seal:localStorage.getItem('gp_seal')||''}};
+ const record={id:'local-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),serial:data.serial||'',name:data.name||'',type:data.type||'',date:data.date||'',savedAt:new Date().toISOString(),data,images:{photo:localStorage.getItem('gp_photo')||''}};
  try{records.unshift(record);localStorage.setItem('gp_records',JSON.stringify(records));if(window.gpCloud?.saveProfile)await window.gpCloud.saveProfile(profile);alert('প্ৰমাণ-পত্ৰ এই মোবাইলত সংৰক্ষণ কৰা হ’ল।');$('serial').value=String(Math.max(1,Number(data.serial)||1)+1);await renderRecords();updatePreview();}
  catch(e){alert('মোবাইলত ঠাই কম বা সংৰক্ষণত সমস্যা হৈছে। বেকআপ লৈ কিছুমান পুৰণি তথ্য মচি পুনৰ চেষ্টা কৰা। '+e.message);}
 }
@@ -180,13 +178,16 @@ async function renderRecords(){
 }
 window.gpLoadCloudRecords=renderRecords;
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openRecord(id){const r=(JSON.parse(localStorage.getItem('gp_records')||'[]')).find(x=>x.id===id);if(!r)return;const d=r.data||{};if(d.type)$('type').value=d.type;makeSpecialFields();Object.entries(d).forEach(([k,v])=>{const el=$(k);if(el){if(el.type==='checkbox')el.checked=!!v;else el.value=v}});if(r.images){[['photo','photoPreview','photoPlaceholder'],['signature','signatureImage',null],['seal','sealImage',null]].forEach(([key,img,placeholder])=>{const value=r.images[key];if(value){$(img).src=value;$(img).style.display='block';if(placeholder)$(placeholder).style.display='none';localStorage.setItem('gp_'+key,value)}})}updatePreview();window.scrollTo({top:0,behavior:'smooth'});}
+function openRecord(id){const r=(JSON.parse(localStorage.getItem('gp_records')||'[]')).find(x=>x.id===id);if(!r)return;const d=r.data||{};if(d.type)$('type').value=d.type;makeSpecialFields();Object.entries(d).forEach(([k,v])=>{const el=$(k);if(el){if(el.type==='checkbox')el.checked=!!v;else el.value=v}});if(r.images?.photo){$('photoPreview').src=r.images.photo;$('photoPreview').style.display='block';$('photoPlaceholder').style.display='none';localStorage.setItem('gp_photo',r.images.photo)}updatePreview();window.scrollTo({top:0,behavior:'smooth'});}
 async function deleteRecord(id){if(!confirm('এই প্ৰমাণ-পত্ৰটো মচি পেলাবনে?'))return;const a=JSON.parse(localStorage.getItem('gp_records')||'[]').filter(r=>r.id!==id);localStorage.setItem('gp_records',JSON.stringify(a));await renderRecords();}
 function exportRecords(){const data=localStorage.getItem('gp_records')||'[]';const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='gaon-pradhan-registration-backup.json';a.click();URL.revokeObjectURL(url);}
 function clearForm(){['name','father','purpose','statement'].forEach(k=>$(k).value='');$('serial').value=String(Number(getVal('serial')||0)+1);$('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('photoInput').value='';$('photoPreview').removeAttribute('src');$('photoPreview').style.display='none';$('photoPlaceholder').style.display='block';localStorage.removeItem('gp_photo');$('gender').value='পুৰুষ';updatePreview()}
+// Purge old digital signature/seal copies from this browser's saved app data.
+localStorage.removeItem('gp_signature');localStorage.removeItem('gp_seal');
+try{const oldRecords=JSON.parse(localStorage.getItem('gp_records')||'[]');oldRecords.forEach(r=>{if(r&&r.images){delete r.images.signature;delete r.images.seal;}});localStorage.setItem('gp_records',JSON.stringify(oldRecords));}catch(e){console.warn('পুৰণি ৰেকৰ্ডৰ ছবি পৰিষ্কাৰ কৰিব পৰা নগ’ল।',e)}
 renderRecords();
 const profile=JSON.parse(localStorage.getItem('gp_profile')||'null');if(profile)Object.entries(profile).forEach(([k,v])=>{if($(k))$(k).value=v});if(profile && profile.address && !getVal('addressAs')) $('addressAs').value=profile.address;
-['gp_photo','gp_signature','gp_seal'].forEach((k,i)=>{const id=['photoPreview','signatureImage','sealImage'][i],v=localStorage.getItem(k);if(v){$(id).src=v;$(id).style.display='block';if(id==='photoPreview')$('photoPlaceholder').style.display='none'}});
+const savedPhoto=localStorage.getItem('gp_photo');if(savedPhoto){$('photoPreview').src=savedPhoto;$('photoPreview').style.display='block';$('photoPlaceholder').style.display='none'}
 $('type').addEventListener('change',()=>{makeSpecialFields();updatePreview()});$('genderToolbar').addEventListener('change',()=>{$('gender').value=$('genderToolbar').value==='মহিলা'?'মহিলা':'পুৰুষ';updatePreview()});
 document.querySelectorAll('.panel input,.panel select,.panel textarea').forEach(el=>el.addEventListener('input',updatePreview));
 makeSpecialFields();updatePreview();renderRecords();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

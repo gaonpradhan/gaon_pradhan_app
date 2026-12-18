@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 import {
   getAuth,
@@ -22,6 +23,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
@@ -46,13 +48,13 @@ $("googleLoginBtn").onclick = async () => {
 
 window.gpLogout = () => signOut(auth);
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
   if (user) {
     window.gpSetCurrentUser?.(user.uid);
     $("loginGate").style.display = "none";
     $("appShell").style.display = "block";
     $("signedInAs").textContent = "লগইন: " + (user.email || user.displayName);
-    window.gpLoadCloudRecords?.();
+    try {\n      const cloudProfile = await window.gpCloud.loadProfile();\n      if (cloudProfile) window.gpApplyCloudProfile?.(cloudProfile);\n      const cloudRecords = await window.gpCloud.loadRecords();\n      window.gpReplaceRecordsFromCloud?.(cloudRecords);\n    } catch (error) {\n      message("অনলাইন তথ্য পঢ়াত সমস্যা: " + error.message);\n    }\n    window.gpLoadCloudRecords?.();
   } else {
     window.gpSetCurrentUser?.(null);
     $("appShell").style.display = "none";
@@ -62,8 +64,31 @@ onAuthStateChanged(auth, user => {
 
 window.gpCloud = {
   async saveProfile(profile) {
-    if (!auth.currentUser) throw new Error("প্ৰথমে Google একাউণ্টেৰে প্ৰৱেশ কৰা।");
-    window.gpSetCurrentUser?.(auth.currentUser.uid);
-    localStorage.setItem("gp_user_" + auth.currentUser.uid + "_gp_profile", JSON.stringify(profile));
+    const user = auth.currentUser;
+    if (!user) throw new Error("প্ৰথমে Google একাউণ্টেৰে প্ৰৱেশ কৰা।");
+    await setDoc(doc(db, "users", user.uid, "profile", "main"), profile);
+    window.gpLocalSet?.("gp_profile", JSON.stringify(profile));
+  },
+  async loadProfile() {
+    const user = auth.currentUser;
+    if (!user) return null;
+    const snap = await getDoc(doc(db, "users", user.uid, "profile", "main"));
+    return snap.exists() ? snap.data() : null;
+  },
+  async saveRecord(record) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("প্ৰথমে Google একাউণ্টেৰে প্ৰৱেশ কৰা।");
+    await setDoc(doc(db, "users", user.uid, "records", String(record.id)), record);
+  },
+  async loadRecords() {
+    const user = auth.currentUser;
+    if (!user) return [];
+    const snap = await getDocs(collection(db, "users", user.uid, "records"));
+    return snap.docs.map(item => item.data()).sort((a,b) => String(b.savedAt||"").localeCompare(String(a.savedAt||"")));
+  },
+  async deleteRecord(recordId) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("প্ৰথমে Google একাউণ্টেৰে প্ৰৱেশ কৰা।");
+    await deleteDoc(doc(db, "users", user.uid, "records", String(recordId)));
   }
 };

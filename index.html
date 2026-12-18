@@ -19,7 +19,18 @@ button,select{font:600 13px inherit}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:6px;background:#fff}
 .tabs button{border:1px solid var(--red);border-radius:9px;background:#fff;color:#a33;padding:9px 3px;font-size:13px}
 .tabs button.active{background:var(--red);color:white}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 7px;background:#fff}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:4px 7px;background:#fff}
+.tools.tools2{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tools button,.tools label{display:flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer}
+.tools .palette{min-width:0;gap:5px}
+.tools .dot,.tools .sealDot{width:22px;height:22px;min-height:0;border-radius:50%;padding:0;border:2px solid #ddd;flex:none}
+.tools .sealDot{width:23px;height:23px}
+#saveBtn,#newBtn{display:none!important}
+#certificate.signature-off .signline{visibility:hidden}
+#certificate.signature-on .signline{visibility:visible}
+#certificate{--seal-color:#4b2a7a}
+#certificate.signature-on .signline{border-top-color:var(--seal-color)}
+
 .tools button,.tools label{border:1px solid #ddd;border-radius:9px;background:#fff;padding:8px 2px;text-align:center;font-size:12px;color:#333;min-width:0}
 .tools input{display:none}
 .palette{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #ddd;border-radius:9px;background:#fff;padding:5px}
@@ -66,9 +77,16 @@ main{padding:8px;max-width:850px;margin:auto}
 <button class="active" data-type="বাসিন্দাৰ প্ৰমাণ-পত্ৰ">১. বাসিন্দা</button><button data-type="EWS প্ৰমাণ-পত্ৰ">২. EWS</button><button data-type="আয়ৰ প্ৰমাণ-পত্ৰ">৩. Income</button><button data-type="উত্তৰাধিকাৰী প্ৰমাণ-পত্ৰ">৪. উত্তৰাধিকাৰী</button><button data-type="অফিচিয়েল পেড">৫. পেড</button><button data-type="মৃত্যুৰ প্ৰমাণ-পত্ৰ">৬. মৃত্যু</button>
 </div>
 <div class="tools">
-<button id="savedBtn">👥 সংৰক্ষিত তালিকা</button><button id="registerBtn">📒 ৰেজিষ্টাৰ</button><button id="backupBtn">💾 ব্যাকআপ</button><label>📂 পুনৰুদ্ধাৰ<input type="file" id="restoreFile" accept="application/json,.json"></label>
+<button id="savedBtn">👥 সংৰক্ষিত তালিকা</button>
+<button id="registerBtn">📒 ৰেজিষ্টাৰ</button>
+<button id="sigToggle" aria-pressed="false">✍️ চহী: বন্ধ</button>
+<button id="pdfBtn">📁 PDF</button>
 <div class="palette"><span>✎</span><button class="dot" data-color="#111111" style="background:#111"></button><button class="dot" data-color="#1d4ed8" style="background:#1d4ed8"></button><button class="dot" data-color="#c1121f" style="background:#c1121f"></button><button class="dot" data-color="#0b7a3b" style="background:#0b7a3b"></button></div>
-<button id="saveBtn">📥 তথ্য সংৰক্ষণ</button><button id="newBtn">＋ নতুন</button><button id="qrBtn">▦ QR</button>
+</div>
+<div class="tools tools2">
+<button id="backupBtn">💾 ব্যাকআপ</button><label>📂 পুনৰুদ্ধাৰ<input type="file" id="restoreFile" accept="application/json,.json"></label>
+<div class="palette"><span>✎</span><button class="sealDot" data-seal="#4b2a7a" style="background:#4b2a7a"></button><button class="sealDot" data-seal="#1d4ed8" style="background:#1d4ed8"></button><button class="sealDot" data-seal="#111111" style="background:#111"></button><button class="sealDot" data-seal="#c1121f" style="background:#c1121f"></button></div>
+<button id="qrBtn">▦ QR</button>
 </div>
 <div class="hint">ফটোৰ বাকচত টাচ কৰি ফটো দিয়ক · তলৰ ঘৰত তথ্য লিখিলে প্ৰমাণ-পত্ৰত নিজে নিজে দেখা যাব</div>
 <main>
@@ -149,6 +167,9 @@ $("clearBtn").onclick=()=>{if(!confirm("এই প্ৰমাণ-পত্ৰ�
 function saved(){try{return JSON.parse(localStorage.getItem("gp_records_v2")||"[]")}catch(e){return[]}}
 function renderRecords(){const a=saved();$("records").innerHTML=a.length?a.slice().reverse().map((r,i)=>'<div style="padding:8px;border-bottom:1px solid #ddd"><b>'+esc(r.name||"নাম নাই")+'</b> · '+esc(r.type)+' · ক্ৰমিক: '+esc(r.serial)+'<br><small>'+esc(r.date)+'</small> <button data-del="'+(a.length-1-i)+'">মচক</button> <button data-load="'+(a.length-1-i)+'">খোলক</button></div>').join(""):"এতিয়ালৈ কোনো তথ্য সংৰক্ষণ কৰা হোৱা নাই।"}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("sigToggle").onclick=()=>{const on=$("sigToggle").getAttribute("aria-pressed")!=="true";$("sigToggle").setAttribute("aria-pressed",String(on));$("sigToggle").textContent=on?"✍️ চহী: খোলা":"✍️ চহী: বন্ধ";$("certificate").classList.toggle("signature-on",on);$("certificate").classList.toggle("signature-off",!on)};
+$("pdfBtn").onclick=()=>$("printBtn").click();
+document.querySelectorAll(".sealDot").forEach(b=>b.onclick=()=>{$("certificate").style.setProperty("--seal-color",b.dataset.seal);document.querySelectorAll(".sealDot").forEach(x=>x.style.outline=x===b?"2px solid #8b0000":"none")});
 $("saveBtn").onclick=()=>{const a=saved();a.push({type:currentType,date:dateText($("date").value),serial:$("serial").value,name:$("name").value,father:$("father").value,values:Object.fromEntries(fields.map(id=>[id,$(id).value]))});localStorage.setItem("gp_records_v2",JSON.stringify(a.slice(-300)));renderRecords();alert("তথ্য এই মোবাইলত সংৰক্ষণ কৰা হ'ল।")};
 $("records").onclick=e=>{const d=e.target.dataset;if(d.del!==undefined){const a=saved();a.splice(+d.del,1);localStorage.setItem("gp_records_v2",JSON.stringify(a));renderRecords()}if(d.load!==undefined){const r=saved()[+d.load];if(r){fields.forEach(id=>$(id).value=r.values?.[id]??"");currentType=r.type;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.type===currentType));update()}}};
 $("savedBtn").onclick=()=>{$("listTitle").textContent="সংৰক্ষিত তালিকা";$("records").scrollIntoView({behavior:"smooth"})};
@@ -161,7 +182,7 @@ $("qrBtn").onclick=()=>{showQR=!showQR;alert(showQR?"QR সুবিধা এ�
 $("printBtn").onclick=()=>{update();window.print()};
 function fit(){const c=$("certificate"),w=$("previewWrap");if(window.matchMedia("print").matches)return;const s=Math.min(1,(w.clientWidth-16)/794);c.style.transform="scale("+s+")";w.style.height=(c.offsetHeight*s+16)+"px"}
 window.addEventListener("resize",fit);window.addEventListener("beforeprint",()=>{$("certificate").style.transform="none"});window.addEventListener("afterprint",fit);
-update();renderRecords();setTimeout(fit,100);
+$("certificate").classList.add("signature-off");update();renderRecords();setTimeout(fit,100);
 })();
 </script>
 </body>

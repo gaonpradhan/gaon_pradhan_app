@@ -11,7 +11,7 @@ header{background:var(--red);color:#fff;padding:15px 16px;text-align:center}head
 .toolbar{max-width:1100px;margin:12px auto 0;padding:0 12px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:8px}
 .toolbar button,.toolbar select{min-height:62px;margin:0;border:1px solid var(--red);border-radius:12px;background:#fff;color:var(--red);font-weight:700;font-size:15px;padding:8px}
 .toolbar button.primary{background:var(--red);color:#fff}
-main{max-width:1100px;margin:12px auto;padding:0 12px;display:grid;grid-template-columns:minmax(280px,.85fr) minmax(340px,1.15fr);gap:14px;align-items:start}
+main{max-width:1100px;margin:12px auto;padding:0 12px;display:block} .panel{display:none;margin-bottom:12px} .panel.form-open{display:block} .preview{width:100%}
 .panel,.preview{background:#fff;border-radius:12px;padding:15px;box-shadow:0 2px 10px #0001;min-width:0}
 h2{font-size:17px;margin:0 0 12px;color:var(--red)}label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:7px;font:inherit;font-size:14px;background:#fff;color:#222}textarea{min-height:70px;resize:vertical}.grid2,.entrygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -23,7 +23,7 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 .photo-slot{float:right;width:105px;height:130px;border:1px dashed #b6a66d;margin:0 0 10px 14px;background:#fffdf8;display:flex;align-items:center;justify-content:center;text-align:center;color:#8b0000;font-size:11px;font-weight:700;line-height:1.5;overflow:hidden}.photo-slot img{width:100%;height:100%;object-fit:cover;padding:3px}.certline{border-bottom:1px dotted #aaa;min-height:32px;padding:7px 0;font-size:13px}
 .address{clear:both;background:#f5f3ed;padding:12px;margin:18px 0;font-size:12px;line-height:1.7}.bodytext{font-size:12px;line-height:1.65;margin:8px 0}.blank{height:72px;border:1px solid #ddd;background:repeating-linear-gradient(to bottom,#fff9e8 0,#fff9e8 25px,#c9c2ad 26px,#fff9e8 27px);margin:10px 0}
 .formtable{width:100%;border-collapse:collapse;font-size:9px;margin:10px 0}.formtable th,.formtable td{border:1px solid #777;padding:6px;text-align:center}.formtable td{height:30px}.tickrow{font-size:10px;line-height:1.7;margin:5px 0}.tickrow label{display:inline-flex;align-items:center;gap:4px;margin:2px 8px 2px 0;font-weight:400}.tickrow input{width:15px;height:15px;accent-color:#111}.heir-entry{border:1px solid #ddd;border-radius:7px;padding:8px;margin:7px 0}.record-list{display:grid;gap:7px;margin:8px 0}.record-item{border:1px solid #ddd;border-radius:8px;padding:9px;font-size:13px}.record-item button{padding:7px 9px;font-size:12px}.record-actions{display:flex;flex-wrap:wrap;gap:5px}.fieldline{background:#fff9e6;border-bottom:1px solid #aaa;display:inline-block;min-width:90px;padding:3px;min-height:22px}.signature{clear:both;text-align:right;margin-top:48px;font-size:12px;break-inside:avoid}.signature .line{display:inline-block;border-top:1px solid #333;padding:7px 18px;margin-top:10px;min-width:220px;text-align:center}.paper:after{content:"";display:block;clear:both}
-@media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}.toolbar button,.toolbar select{min-height:54px;font-size:13px}main{grid-template-columns:1fr}.panel{order:1}.preview{order:2}.paper{min-height:0;padding:14px 12px;border-width:4px}.paperhead{font-size:9px}.paperhead strong{font-size:12px}.serial{font-size:10px}.bodytext,.certline{font-size:11px}.formtable{font-size:8px}.formtable th,.formtable td{padding:3px}.photo-slot{width:78px;height:98px;font-size:9px}}
+@media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}.toolbar button,.toolbar select{min-height:54px;font-size:13px}main{display:block}.paper{min-height:0;padding:14px 12px;border-width:4px}.paperhead{font-size:9px}.paperhead strong{font-size:12px}.serial{font-size:10px}.bodytext,.certline{font-size:11px}.formtable{font-size:8px}.formtable th,.formtable td{padding:3px}.photo-slot{width:78px;height:98px;font-size:9px}}
 @media print{body{background:#fff}header,.toolbar,.panel,.noprint{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview{box-shadow:none;padding:0;border-radius:0}.paper{width:100%;max-width:none;min-height:0;margin:0;border:5px double var(--gold);padding:12mm 11mm;page-break-inside:avoid}.signature{margin-top:35px}@page{size:A4;margin:8mm}}
 </style></head>
 <body>
@@ -43,11 +43,11 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 <div class="toolbar noprint"><div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12px"><span id="signedInAs">লগইন কৰা হৈছে</span><button type="button" onclick="window.gpLogout?.()">লগআউট</button></div>
 <select id="genderToolbar" aria-label="লিংগ"><option value="পুৰুষ">He (পুৰুষ)</option><option value="মহিলা">She (মহিলা)</option><option value="দুয়ো">He / She (দুয়ো)</option></select>
 <button type="button" class="secondary" onclick="$('photoInput').click()">📷 ফটো সংযোগ</button>
-<button type="button" class="secondary" onclick="clearForm()">সকলো মচক</button>
+<button type="button" class="secondary" onclick="toggleForm()">✍️ তথ্য পূৰণ / নিজৰ পৰিচয়</button><button type="button" class="secondary" onclick="clearForm()">সকলো মচক</button>
 <button type="button" class="primary" onclick="window.print()">🖨️ PDF / প্ৰিণ্ট</button>
 </div>
 <main>
-<section class="panel noprint">
+<section class="panel noprint" id="entryPanel">
 <h2>প্ৰমাণ-পত্ৰৰ তথ্য পূৰণ কৰা</h2>
 <label>প্ৰমাণ-পত্ৰৰ ধৰণ</label><select id="type"><option>বাসিন্দাৰ প্ৰমাণ-পত্ৰ</option><option>EWS প্ৰমাণ-পত্ৰ</option><option>আয়ৰ প্ৰমাণ-পত্ৰ</option><option>উত্তৰাধিকাৰী প্ৰমাণ-পত্ৰ</option><option>অফিচিয়েল পেড</option></select>
 <div class="grid2"><div><label>ক্ৰমাংক</label><input id="serial" value="1"></div><div><label>তাৰিখ</label><input id="date" type="date"></div></div>
@@ -88,6 +88,7 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 </div></section></main>
 <script>
 const $=id=>document.getElementById(id);
+function toggleForm(){const p=$('entryPanel');p.classList.toggle('form-open');if(p.classList.contains('form-open'))p.scrollIntoView({behavior:'smooth',block:'start'});}
 let gpCurrentUid=null;
 function gpStorageKey(key){if(!gpCurrentUid)throw new Error('প্ৰৱেশ নকৰাকৈ তথ্য সংৰক্ষণ কৰিব নোৱাৰি');return 'gp_user_'+gpCurrentUid+'_'+key;}
 function gpGet(key){return gpCurrentUid?localStorage.getItem(gpStorageKey(key)):null;}

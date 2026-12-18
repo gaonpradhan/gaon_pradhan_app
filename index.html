@@ -90,20 +90,14 @@ small{color:#555}
 #tools button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid #8884;background:none;color:var(--tx);font:600 14px "Noto Sans Assamese",sans-serif}
 .li{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #8884;border-radius:10px;margin:6px 0;background:var(--bar)}.li>div{flex:1}.li img{width:44px;height:54px;object-fit:cover;border-radius:4px}.ni{width:44px;height:54px;background:#8883;border-radius:4px}
 .bt{padding:12px 18px;border-radius:10px;border:0;font:600 15px sans-serif;background:#fff;color:#222}
-.sigimg{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:38px;height:44px;pointer-events:none}
-.sg2{position:relative}.sg2 .sigimg{left:120px;transform:none;top:-74px;bottom:auto;margin:0;height:42px}
-.sigflow{display:block;margin:0 24px 40px auto;height:40px;pointer-events:none}
-.nosig .sigimg,.nosig .sigflow{display:none}
+.sg2{position:relative}
 #tools2{display:flex;gap:6px;padding:0 8px 6px;background:var(--bar)}
 #tools2>*{flex:1;padding:9px 2px;border-radius:10px;border:1px solid #8884;background:none;color:var(--tx);font:600 13px "Noto Sans Assamese",sans-serif;text-align:center;position:relative;overflow:hidden}
 #tools2 input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer}
 .qrimg{position:absolute;left:44px;bottom:30px;width:78px;height:78px;image-rendering:pixelated;background:#fff;z-index:2}
 #qrcode img,#qrcode canvas{width:78px!important;height:78px!important;display:block}
 .noqr .qrimg{display:none}
-.sealimg{position:absolute;left:4px;bottom:100%;margin-bottom:-10px;width:88px;opacity:.92;pointer-events:none}
-.sg2 .sealimg{left:250px;bottom:auto;top:-86px;margin:0;width:84px}
-.sealflow{position:absolute;right:190px;top:-24px;width:84px;opacity:.92;pointer-events:none}
-.noseal .sealimg,.noseal .sealflow,.nosig .sealimg,.nosig .sealflow{display:none}
+
 .t3{text-align:center;font-size:32px;font-weight:700;text-decoration:underline;margin-top:24px}
 .t4{text-align:center;font-size:22px;font-weight:700;margin:16px 0 26px}
 .r3{display:flex;align-items:flex-end;gap:8px;margin:14px 0;flex-wrap:wrap}.r3 .fld{flex:1;min-width:60px}
@@ -132,15 +126,7 @@ small{color:#555}
 #bik i{display:block;width:13px;height:13px;border-radius:50%;border:2px solid transparent;flex:none}
 #bik i.on{border-color:#c9a227;box-shadow:0 0 0 1px #333}
 body.ink .fld:not(.sl){color:var(--inkc)!important}
-/* signature directly above seal */
-.sealimg{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:100%;top:auto;margin-bottom:6px!important;width:118px!important}
-.sigimg{margin-bottom:92px}
-.sg2{margin-top:150px}
-.sg2 .sealimg{top:-88px!important;bottom:auto!important;margin:0!important;width:112px!important}
-.sg2 .sigimg{left:50%;transform:translateX(-50%);top:-138px;bottom:auto;margin:0!important;height:42px}
-.sealflow{right:59px!important;left:auto!important;top:44px!important;width:112px!important}
-.sigflow{position:absolute;right:115px;top:0;transform:translateX(50%);margin:0!important;display:block}
-.nosig .sigflow{display:none}
+.sg2{margin-top:80px}
 #sl,.sl,[data-k="ref"]{color:#d00000!important;font-weight:700}
 .ckw{cursor:pointer;margin-right:14px;white-space:nowrap;font-size:15px}
 .ck5{display:inline-block;width:24px;height:24px;border:2px solid #333;border-radius:5px;text-align:center;line-height:20px;font-weight:700;font-size:19px;color:#08226e;vertical-align:middle;margin-right:4px;background:#fffbe8}
@@ -165,10 +151,10 @@ body.ink .ck5.on{color:var(--inkc)}
 </head>
 <body>
 <div class="bar"><select id="gn"><option value="0">He / She (দুয়ো)</option><option value="1">He (পুৰুষ)</option><option value="2">She (মহিলা)</option></select><button id="rm" type="button">ফটো আঁতৰাওক</button><button id="clr" type="button">সকলো মচক</button><button id="pr" class="f" type="button">🖨️ Epson iPrint / PDF</button></div>
-<div id="tabs"><button class="on" type="button">১. বাসিন্দা</button><button type="button">২. EWS</button><butto<div id="bsl" title="মোহৰৰ ৰং"><i data-c="#4b2a7a" style="background:#4b2a7a"></i><i data-c="#1d4ed8" style="background:#1d4ed8"></i><i data-c="#111111" style="background:#111"></i><i data-c="#c1121f" style="background:#c1121f"></i></div><button id="bqr" type="button">▦ QR</button></div>
-<div class="hint">⚙️ প্ৰথমে “মোৰ তথ্য”ত নিজৰ পৰিচয় সংৰক্ষণ কৰক · তাৰ পিছত ফটোৰ বাকচত টাচ কৰক আৰু ডটেড ৰেখাত লিখক</div>n type="button">৩. Income</button><button type="button">৪. উত্তৰাধিকাৰী</button><button type="button">৫. পেড</button><button type="button">৬. মৃত্যু</button></div>
+<div id="tabs"><button class="on" type="button">১. বাসিন্দা</button><button type="button">২. EWS</button><button type="button">৩. Income</button><button type="button">৪. উত্তৰাধিকাৰী</button><button type="button">৫. পেড</button><button type="button">৬. মৃত্যু</button></div>
+<div class="hint">প্ৰমাণ-পত্ৰ পূৰণ কৰি প্ৰিণ্ট কৰক। তলৰ নিৰ্দিষ্ট ঠাইত হাতেৰে স্বাক্ষৰ আৰু মোহৰ মাৰিব।</div>
 <div id="tools"><button id="bp" type="button">👥 সংৰক্ষিত তালিকা</button><button id="br" type="button">📒 ৰেজিষ্টাৰ</button><button id="bprofile" type="button">⚙️ মোৰ তথ্য</button><button id="bgal" type="button">🗂 PDF</button><button id="bappshare" type="button">📲 এপ শ্বেয়াৰ</button><div id="bik" title="লিখাৰ ৰং"><span>✎</span><i data-c="#111111" style="background:#111"></i><i data-c="#1d4ed8" style="background:#1d4ed8"></i><i data-c="#c1121f" style="background:#c1121f"></i><i data-c="#0b7a3b" style="background:#0b7a3b"></i></div></div>
-<div id="tools2"><button id="bbk" type="button">💾 ব্যাকআপ</button><div id="brs">📂 পুনৰুদ্ধাৰ<input type="file" id="fbr" accept=".json,application/json"></div>
+<div id="tools2"><button id="bbk" type="button">💾 ব্যাকআপ</button><div id="brs">📂 পুনৰুদ্ধাৰ<input type="file" id="fbr" accept=".json,application/json"></div><button id="bqr" type="button">▦ QR</button></div>
 <div id="wrap"><div id="cert">
  <div class="hd"><div class="ti">গাঁও প্ৰধান</div><div class="r"><div class="ti">Gaon Pradhan</div></div></div>
  <div class="sb"><span class="g">ক্ৰমিক নং / Sl. No.: <input class="fld" id="sl" type="text" autocomplete="off"></span><span class="g">তাৰিখ / Date: <input class="fld" id="dt" type="text" autocomplete="off"></span></div>
@@ -182,7 +168,7 @@ body.ink .ck5.on{color:var(--inkc)}
  <p>মই জনাত এখেত <small>(To the best of my knowledge, <span class="hs" data-k="1">he/she</span>)</small>:</p>
  <textarea class="fld" id="kn" rows="3"></textarea>
  <p style="margin-top:26px"><b style="color:#0f3d63">এখেতৰ উজ্জ্বল ভবিষ্যত কামনা কৰিলোঁ।</b><br><small><i>(I wish <span class="hs" data-k="2">him/her</span> a bright and prosperous future.)</i></small></p>
- <div class="sg"><img class="sigimg" alt=""><img class="sealimg" alt=""><b style="color:#0f3d63">গাঁও প্ৰধানৰ স্বাক্ষৰ ও মোহৰ</b><br><small>(Signature &amp; Seal of Gaon Pradhan)</small></div>
+ <div class="sg"><div style="height:64px"></div><b style="color:#0f3d63">গাঁও প্ৰধানৰ স্বাক্ষৰ আৰু মোহৰ</b><br><small>(Signature &amp; Seal of Gaon Pradhan)</small></div>
 <div id="qrcode" class="qrimg" aria-label="প্ৰমাণ-পত্ৰৰ QR Code"></div>
 </div></div>
 <div id="wrap2" style="display:none;overflow:hidden"><div id="cert2"><div class="sb2"><span class="g">ক্ৰমিক নং / Sl. No.: <input class="fld f2 sl" data-k="sl" type="text" autocomplete="off"></span><span class="g">তাৰিখ / Date: <input class="fld f2" data-k="dt" type="text" autocomplete="off"></span></div><div class="h2"><div class="tt"><div id="t_a"></div><div>স্থানীয় গাঁও প্ৰধানৰ প্ৰতিবেদন</div></div><div class="pb" id="pb2"><span id="ph2">📷<br>পাছপোৰ্ট ফটোৰ ঠাই<br>(Passport Photo)<br><b>টাচ কৰক</b></span><img id="im2" alt="" style="display:none"><input type="file" id="fi2" accept="image/*"></div></div><div id="body2"></div></div></div>
@@ -252,7 +238,7 @@ $("body2").innerHTML=q("১",rw("আবেদনকাৰীৰ নাম :","a1
 +q("১৩","<div>স্থানীয় অনুসন্ধানত কোনো ভুৱা তথ্য বা অসংগতি পোৱা গৈছেনে?</div>"+cg(YN,1)+rw("যদি হয়, বিৱৰণ :","a11"))
 +q("১৪","<div>পৰিয়ালটো আৰ্থিকভাৱে দুৰ্বল/BPL কাৰ্ড holder নেকি?</div>"+cg(YN,1)+rw("যদি হয়, BPL কাৰ্ডৰ নং :","a12"))
 +q("১৫",rw("মন্তব্য (যদি থাকে) :","a13")+'<div class="rw"><input class="fld f2" data-k="a14" type="text" autocomplete="off"></div>')
-+'<p style="margin:12px 0 0">ওপৰোক্ত তথ্যসমূহ মোৰ স্থানীয় অনুসন্ধান আৰু জ্ঞান অনুসৰি সঠিক।</p><div class="sg2"><img class="sigimg" alt=""><img class="sealimg" alt="">'+rw("স্বাক্ষৰ :","a15")+rw("গাঁও প্ৰধানৰ সম্পূৰ্ণ নাম :","a16")+rw("গাঁও :","a17")+rw("তাৰিখ :","a18")+'</div>';
++'<p style="margin:12px 0 0">ওপৰোক্ত তথ্যসমূহ মোৰ স্থানীয় অনুসন্ধান আৰু জ্ঞান অনুসৰি সঠিক।</p><div class="sg2">'+rw("স্বাক্ষৰ :","a15")+rw("গাঁও প্ৰধানৰ সম্পূৰ্ণ নাম :","a16")+rw("গাঁও :","a17")+rw("তাৰিখ :","a18")+'</div>';
 function cbs(){return $("cert2").querySelectorAll(".cb")}
 function f2s(){return $("cert2").querySelectorAll(".f2")}
 function setCb(x,on){x.classList.toggle("on",on);x.textContent=on?"✓":""}
@@ -286,7 +272,7 @@ $("body3").innerHTML='<div class="r3"><span>প্ৰমাণ পত্ৰ দ�
 +'<div class="r3"><span>ওপৰোক্ত</span>'+I("h7",90)+'<span>(</span>'+I("h8",70)+'<span>)জন উত্তৰাধিকাৰীৰ বাহিৰে মৃত</span>'+I("h9")+'</div>'
 +'<div class="r3"><span>আন কোনো উত্তৰাধিকাৰী নাই।</span></div>'
 +'<div style="text-align:right;padding-right:110px;margin-top:30px">ইতি</div>'
-+'<div style="text-align:right;padding-right:30px;margin-top:40px;padding-top:132px;line-height:1.8;position:relative"><img class="sealflow" alt=""><img class="sigflow" alt="">গাওঁ প্ৰধান<br><span id="heirFooterVillage"></span></div>';
++'<div style="text-align:right;padding-right:30px;margin-top:40px;padding-top:132px;line-height:1.8;position:relative">গাওঁ প্ৰধান<br><span id="heirFooterVillage"></span></div>';
 function g3s(){return $("cert3").querySelectorAll(".g3")}
 function saveG(){try{var v={},e=g3s(),i;for(i=0;i<e.length;i++)v[e[i].getAttribute("data-k")]=e[i].value;localStorage.setItem("gp_f_heir",JSON.stringify(v))}catch(x){}}
 function loadG(){var d=null,i,k,e=g3s();try{d=JSON.parse(localStorage.getItem("gp_f_heir")||"null")}catch(x){}for(i=0;i<e.length;i++){k=e[i].getAttribute("data-k");e[i].value=(d&&d[k]!==undefined)?d[k]:(/^s\d$/.test(k)?"০১২৩৪৫৬৭৮৯".charAt(+k.slice(1)+1):"")}dflt($("cert3").querySelector('[data-k="dt"]'))}
@@ -294,7 +280,7 @@ $("cert3").addEventListener("input",saveG);
 function resetF(){if(tab===3){try{localStorage.removeItem("gp_f_heir")}catch(x){}loadG();return}try{localStorage.removeItem("gp_f_"+KEYS[tab])}catch(x){}loadF()}
 function setTab(t){if(tab>0&&tab<3)saveF();if(tab===3)saveG();tab=t;var w=["wrap","wrap2","wrap2","wrap3"][t];["wrap","wrap2","wrap3"].forEach(function(i){$(i).style.display=(i===w)?"":"none"});$("gn").style.display=t>0?"none":"";$("rm").style.display=t===3?"none":"";[].forEach.call(document.querySelectorAll("#tabs button"),function(b,i){b.classList.toggle("on",i===t)});if(t===3)loadG();else if(t>0)loadF();fit();window.scrollTo(0,0)}
 [].forEach.call(document.querySelectorAll("#tabs button"),function(b,i){b.onclick=function(){setTab(i)}});
-$("body4").innerHTML=document.querySelector("#cert .hd").outerHTML+'<div style="border-top:2px solid #222;margin:2px 0 16px"></div><div class="r4"><span class="g4l">প্ৰসঙ্গ / Ref.:</span><input class="fld g4" data-k="ref" type="text" autocomplete="off"><span class="g4l" style="margin-left:20px">দিনাংক / Date:</span><input class="fld g4" data-k="dt" type="text" autocomplete="off" style="width:150px;flex:none"></div><textarea class="fld g4" data-k="body" placeholder="এইখিনিত লিখক / Write here"></textarea><div style="margin-top:auto;padding-top:90px;text-align:right"><div style="display:inline-block;width:290px;text-align:center;border-top:2px solid #222;padding-top:6px;font-size:14px;line-height:1.6;position:relative"><img class="sigimg" alt=""><img class="sealimg" alt=""><b style="color:#0f3d63">স্বাক্ষৰ / Signature</b><br><span class="gp-name-as"></span> / <span class="gp-name-en"></span><br><small>গাঁও প্ৰধান / Gaon Pradhan</small></div></div>';
+$("body4").innerHTML=document.querySelector("#cert .hd").outerHTML+'<div style="border-top:2px solid #222;margin:2px 0 16px"></div><div class="r4"><span class="g4l">প্ৰসঙ্গ / Ref.:</span><input class="fld g4" data-k="ref" type="text" autocomplete="off"><span class="g4l" style="margin-left:20px">দিনাংক / Date:</span><input class="fld g4" data-k="dt" type="text" autocomplete="off" style="width:150px;flex:none"></div><textarea class="fld g4" data-k="body" placeholder="এইখিনিত লিখক / Write here"></textarea><div style="margin-top:auto;padding-top:90px;text-align:right"><div style="display:inline-block;width:290px;text-align:center;border-top:2px solid #222;padding-top:6px;font-size:14px;line-height:1.6;position:relative"><b style="color:#0f3d63">স্বাক্ষৰ / Signature</b><br><span class="gp-name-as"></span> / <span class="gp-name-en"></span><br><small>গাঁও প্ৰধান / Gaon Pradhan</small></div></div>';
 function g4s(){return $("cert4").querySelectorAll(".g4")}
 function grow4(){var t=$("cert4").querySelector("textarea");t.style.height="auto";t.style.height=Math.max(640,t.scrollHeight)+"px"}
 function saveP(){try{var v={},e=g4s(),i;for(i=0;i<e.length;i++)v[e[i].getAttribute("data-k")]=e[i].value;localStorage.setItem("gp_f_pad",JSON.stringify(v))}catch(x){}}

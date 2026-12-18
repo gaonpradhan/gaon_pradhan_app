@@ -48,11 +48,13 @@ window.gpLogout = () => signOut(auth);
 
 onAuthStateChanged(auth, user => {
   if (user) {
+    window.gpSetCurrentUser?.(user.uid);
     $("loginGate").style.display = "none";
     $("appShell").style.display = "block";
     $("signedInAs").textContent = "লগইন: " + (user.email || user.displayName);
     window.gpLoadCloudRecords?.();
   } else {
+    window.gpSetCurrentUser?.(null);
     $("appShell").style.display = "none";
     $("loginGate").style.display = "block";
   }
@@ -60,6 +62,8 @@ onAuthStateChanged(auth, user => {
 
 window.gpCloud = {
   async saveProfile(profile) {
-    localStorage.setItem("gp_profile", JSON.stringify(profile));
+    if (!auth.currentUser) throw new Error("প্ৰথমে Google একাউণ্টেৰে প্ৰৱেশ কৰা।");
+    window.gpSetCurrentUser?.(auth.currentUser.uid);
+    localStorage.setItem("gp_user_" + auth.currentUser.uid + "_gp_profile", JSON.stringify(profile));
   }
 };

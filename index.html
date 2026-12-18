@@ -27,10 +27,6 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 @media print{body{background:#fff}header,.toolbar,.panel,.noprint{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview{box-shadow:none;padding:0;border-radius:0}.paper{width:100%;max-width:none;min-height:0;margin:0;border:5px double var(--gold);padding:12mm 11mm;page-break-inside:avoid}.signature{margin-top:35px}@page{size:A4;margin:8mm}}
 </style></head>
 <body>
-<div id="creatorSplash" role="status" aria-label="Creator Mostak Ahmed" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#8b0000;color:#fff;text-align:center;font-family:Arial,sans-serif">
-  <div><div style="font-size:15px;letter-spacing:3px;margin-bottom:10px;opacity:.9">CREATOR</div><strong style="font-size:30px;letter-spacing:1px">Mostak Ahmed</strong></div>
-</div>
-<script>window.setTimeout(()=>{const splash=document.getElementById('creatorSplash');if(splash)splash.remove();},1000);</script>
 <div id="loginGate" style="max-width:460px;margin:24px auto;padding:20px;background:#fff;border-radius:14px;box-shadow:0 2px 12px #0001">
 <h2 style="color:#8b0000;margin-top:0">গাঁও প্ৰধান এপত প্ৰৱেশ</h2>
 <p>নিজৰ Google / Gmail একাউণ্টেৰে বিনামূলীয়াকৈ প্ৰৱেশ কৰা।</p>
@@ -84,7 +80,7 @@ button{border:0;border-radius:8px;padding:11px 14px;background:var(--red);color:
 <div class="serial"><span>ক্ৰমাংক / Sl. No.: <b id="pserial">1</b></span><span>তাৰিখ / Date: <b id="pdate"></b></span></div>
 <div class="photo-slot" id="photoSlot"><span id="photoPlaceholder">📷<br>পাছপোৰ্ট ফটো<br>Passport Photo<br>ইয়াত লগাওক</span><img id="photoPreview" style="display:none" alt="আবেদনকাৰীৰ ফটো"></div>
 <div id="templateBody"></div>
-<div class="signature"><div class="line"><b id="psign">গাঁও প্ৰধানৰ স্বাক্ষৰ আৰু মোহৰ</b><br>(Signature &amp; Seal of Gaon Pradhan)</div></div>
+<div class="signature"><div class="line" aria-label="স্বাক্ষৰ আৰু মোহৰৰ বাবে খালী ঠাই"></div></div>
 </div></section></main>
 <script>
 const $=id=>document.getElementById(id);

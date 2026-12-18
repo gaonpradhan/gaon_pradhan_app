@@ -54,7 +54,15 @@ onAuthStateChanged(auth, async user => {
     $("loginGate").style.display = "none";
     $("appShell").style.display = "block";
     $("signedInAs").textContent = "লগইন: " + (user.email || user.displayName);
-    try {\n      const cloudProfile = await window.gpCloud.loadProfile();\n      if (cloudProfile) window.gpApplyCloudProfile?.(cloudProfile);\n      const cloudRecords = await window.gpCloud.loadRecords();\n      window.gpReplaceRecordsFromCloud?.(cloudRecords);\n    } catch (error) {\n      message("অনলাইন তথ্য পঢ়াত সমস্যা: " + error.message);\n    }\n    window.gpLoadCloudRecords?.();
+    try {
+      const cloudProfile = await window.gpCloud.loadProfile();
+      if (cloudProfile) window.gpApplyCloudProfile?.(cloudProfile);
+      const cloudRecords = await window.gpCloud.loadRecords();
+      window.gpReplaceRecordsFromCloud?.(cloudRecords);
+    } catch (error) {
+      message("অনলাইন তথ্য পঢ়াত সমস্যা: " + error.message);
+    }
+    window.gpLoadCloudRecords?.();
   } else {
     window.gpSetCurrentUser?.(null);
     $("appShell").style.display = "none";
